@@ -4,13 +4,17 @@ All examples here are **synthetic**. No challenge request, record, media file or
 
 ## 1. Allocation under a secondary limit, a cap and pending data
 
-[`examples/illustrative_allocation.py`](../examples/illustrative_allocation.py) builds `PairMetrics` for two ads by hand and runs the submitted `agent.allocate.allocate`. No dataset is needed. Scenario 1 (cheaper ad over the 8% return limit) is explained in the [README](../README.md#budget-allocation-example).
+[`examples/illustrative_allocation.py`](../examples/illustrative_allocation.py) builds `PairMetrics` for two ads by hand and runs the submitted `agent.allocate.allocate`. No dataset is needed. Scenario 1 (cheaper ad over the 8% return limit) is explained in the [README](../README.md#try-it-in-10-seconds-no-dataset-needed).
 
 Scenario 2 adds a $600 scope cap: ad_B gets $600 and $400 is returned as unallocated. Scenario 3 makes ad_B's return rate pending: neither ad is fundable, so the whole $1,000 is unallocated.
 
 ```bash
 python3 examples/illustrative_allocation.py
 ```
+
+<img src="assets/demo.svg" alt="Excerpt of the example output" width="100%"/>
+
+The figure is an excerpt of the real output. [`docs/assets/build_assets.py`](assets/build_assets.py) captures it by running the example.
 
 The script reproduces the two halves of the real computation separately. In the real pipeline, `metrics.compute_pair_metrics` fills `PairMetrics` from cutoff-filtered SQLite rows and sets `meets_limit` only on confirmed, full-window data. The script sets the same fields directly, applying the same `rate <= limit` comparison.
 

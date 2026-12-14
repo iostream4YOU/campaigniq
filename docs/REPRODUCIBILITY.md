@@ -14,19 +14,46 @@ There are three ways to run this system. They need different inputs and prove di
 ## How the replay works
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 22, "rankSpacing": 34}}}%%
+flowchart LR
+    P["Production run<br/>local Qwen3-VL<br/>temp 0 · seed 7"]:::llm --> T["500 scored traces<br/>request key + outcome<br/>for every model call"]:::det
+    P --> O["Submitted<br/>output.csv"]:::io
+    D["Dataset +<br/>asset cache"]:::io --> RG
+    T --> RG["RecordedGateway<br/>tools/reproduce.py<br/>zero model calls"]:::grd --> R["Recomputed rows<br/>unchanged planner"]:::det --> CMP{{"Same as the<br/>submitted row?"}}:::evl --> REP["reproduction_report.json<br/>500 identical · 0 differ"]:::evl
+    O -.-> CMP
+
+    classDef io fill:#F1F5F9,stroke:#64748B,color:#0F172A
+    classDef det fill:#DBEAFE,stroke:#2563EB,color:#0F172A
+    classDef llm fill:#EDE9FE,stroke:#7C3AED,color:#0F172A
+    classDef grd fill:#CCFBF1,stroke:#0D9488,color:#0F172A
+    classDef evl fill:#DCFCE7,stroke:#16A34A,color:#0F172A
+```
+
+Replay proves that the predictions follow deterministically from the code, the data and the **recorded** model outputs. It does not show that a **fresh** model run would produce the same rows. That depends on the model build, the OCR build and timing ([below](#what-makes-fresh-runs-differ)).
+
+```mermaid
 sequenceDiagram
-    participant R as reproduce.py
-    participant P as plan_case (unchanged planner)
-    participant G as RecordedGateway
-    participant T as scored traces
-    R->>T: load recorded model events per case and task, in call order
-    R->>P: plan request (same store, same asset cache)
-    P->>G: complete(role, request)
-    G->>G: compute request key, compare with the recorded key
-    G-->>P: recorded answer / recorded error / recorded deferral
-    P-->>R: output row
-    R->>T: compare row with the trace's output_row
-    R->>R: write reproduction_report.json
+    autonumber
+    box rgba(13,148,136,0.10) Replay harness
+        participant R as reproduce.py
+        participant G as RecordedGateway
+    end
+    box rgba(37,99,235,0.10) Unchanged agent
+        participant P as plan_case
+    end
+    box rgba(100,116,139,0.10) Submitted evidence
+        participant T as Scored traces
+    end
+    R->>T: Load recorded model events per case and task
+    R->>P: Plan the request (same store, same asset cache)
+    loop every model call the planner makes
+        P->>G: complete(role, request)
+        G->>G: Compute request key, compare with recorded key
+        G-->>P: Recorded answer, error or deferral (no inference)
+    end
+    P-->>R: Output row
+    R->>T: Compare with the trace's output_row
+    Note over R: Write reproduction_report.json
 ```
 
 `RecordedGateway` in [`code/tools/reproduce.py`](../code/tools/reproduce.py) subclasses the production `InferenceGateway`. For each call it returns the next recorded outcome for that case and task: an answer, a provider failure or a deferral. It never contacts a model.

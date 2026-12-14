@@ -2,6 +2,52 @@
 
 This document follows one request through the submitted code. Paths are relative to the repository root, and every function named here exists in [`code/`](../code/). The decision rules themselves (cutoffs, ranking, caps) are listed in the submission README, [`code/README.md`](../code/README.md#decision-rules). This page explains how the pieces fit together and why.
 
+## Overview
+
+```mermaid
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 26, "rankSpacing": 34, "subGraphTitleMargin": {"top": 4, "bottom": 10}}}}%%
+flowchart TD
+    REQ(["Request + campaign brief<br/>as_of, budget, objective, secondary limit, question"]):::io
+    subgraph DET["Deterministic core: Python"]
+        STORE["CaseView<br/>read-only SQLite, as_of filter, hidden-ID log"]:::det
+        MET["compute_pair_metrics<br/>latest snapshots, pooling, pending vs zero"]:::det
+        CON["Constraint extraction<br/>caps, shared caps, menus, quotes, bounds"]:::det
+        PROV["Stage 1: provisional allocation<br/>money at stake per open question"]:::det
+        ASSET["Asset cache<br/>ffmpeg frames and audio, OpenCV, tesseract OCR"]:::det
+        CRQ["Stage 2: atomic creative requirements<br/>ad fields, played window, OCR boxes"]:::det
+    end
+    subgraph MODEL["Local model: Qwen3-VL 4B via Ollama on 127.0.0.1"]
+        GW["InferenceGateway<br/>cache, admission gates, usage ledger"]:::llm
+        TASKS["Ten schema-bound tasks<br/>interpret, verify, describe, recommend, design, summarise"]:::llm
+    end
+    GRD["Grounding validators and corroboration<br/>IDs, verbatim quotes, sent tiles, timestamps, traced numbers"]:::grd
+    FIN["Stage 3: final allocation<br/>allocate, options.choose or allocate_blocks"]:::grd
+    OUT["output.csv row, trace and inference manifest"]:::grd
+    EVAL["Independent evaluator<br/>separate SQL, citation and decision checks,<br/>semantic completeness, mutation tests"]:::evl
+
+    REQ --> STORE
+    STORE --> MET --> PROV
+    STORE --> CON --> PROV
+    PROV --> CRQ
+    ASSET --> CRQ
+    CRQ -- "unresolved requirements" --> GW
+    CON -. "unparsed sentences" .-> GW
+    GW --> TASKS --> GRD
+    GRD -- "accepted answers only" --> FIN
+    CRQ -- "settled verdicts" --> FIN
+    FIN --> OUT --> EVAL
+
+    classDef io fill:#F1F5F9,stroke:#64748B,color:#0F172A
+    classDef det fill:#DBEAFE,stroke:#2563EB,color:#0F172A
+    classDef llm fill:#EDE9FE,stroke:#7C3AED,color:#0F172A
+    classDef grd fill:#CCFBF1,stroke:#0D9488,color:#0F172A
+    classDef evl fill:#DCFCE7,stroke:#16A34A,color:#0F172A
+    style DET fill:transparent,stroke:#2563EB,stroke-dasharray:4 3
+    style MODEL fill:transparent,stroke:#7C3AED,stroke-dasharray:4 3
+```
+
+Colours: blue is deterministic code, purple is model inference, teal is grounding and decisions, green is evaluation.
+
 ## Entry point and run loop
 
 [`code/main.py`](../code/main.py) loads the requests (`agent.store.load_requests`), builds one `EvidenceStore` and one `InferenceGateway`, and calls `agent.planner.plan_case` for each request.
@@ -62,6 +108,14 @@ It then funds fundable pairs **greedily in order of efficiency** (ties broken by
 - the unused part of a shared cap stated in the request.
 
 The leftover is `unallocated_budget_usd`.
+
+**Choosing the mode.** The planner's `run_allocation` picks one of three allocators for each request:
+
+- a parsed fixed booking menu goes to `options.choose`;
+- a request for one complete block goes to `allocate_blocks`;
+- every other request goes to the greedy `allocate`.
+
+Pairs excluded by a question sentence or by a failed or unverified creative restriction are removed before any of the three runs.
 
 Greedy-by-efficiency is optimal only for a single shared budget with linear returns. It is **not** guaranteed optimal under all cap interactions, and this project makes no global optimality claim. Where indivisible choices exist, fixed menus are searched exhaustively in `options.choose`. **`allocate_blocks`** handles "book at most one complete block": a block is booked whole or not at all, its yield is projected as `floor(price × outcomes ÷ historical spend)`, and net-value requests require a positive projection.
 

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-labelledby="t d"><title id="t">Ablation: semantic completeness with and without the local model</title><desc id="d">Same code and evaluator. Deterministic only: 312 complete, 92 open allocation, 96 open explanation. Hybrid: 363 complete, 115 open allocation, 22 open explanation. Numerical PASS 500 in both.</desc>
+<rect x="0.5" y="0.5" width="879" height="359" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+<text x="28" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#0F172A">Same code, same evaluator: what the local model adds</text>
+<text x="28" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Semantic verdicts for 500 scored requests. Both runs pass all 500 numerical checks.</text>
+<line x1="250.0" y1="92" x2="250.0" y2="222" stroke="#E2E8F0"/>
+<text x="250.0" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">0</text>
+<line x1="362.0" y1="92" x2="362.0" y2="222" stroke="#E2E8F0"/>
+<text x="362.0" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">100</text>
+<line x1="474.0" y1="92" x2="474.0" y2="222" stroke="#E2E8F0"/>
+<text x="474.0" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">200</text>
+<line x1="586.0" y1="92" x2="586.0" y2="222" stroke="#E2E8F0"/>
+<text x="586.0" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">300</text>
+<line x1="698.0" y1="92" x2="698.0" y2="222" stroke="#E2E8F0"/>
+<text x="698.0" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">400</text>
+<line x1="810.0" y1="92" x2="810.0" y2="222" stroke="#E2E8F0"/>
+<text x="810.0" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">500</text>
+<text x="530.0" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">cases</text>
+<text x="236" y="122" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Deterministic core only</text>
+<text x="236" y="139" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">62.4% complete</text>
+<rect x="250.0" y="104" width="349.4" height="36" fill="#0F766E"/>
+<text x="424.7" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">312</text>
+<rect x="599.4" y="104" width="103.0" height="36" fill="#B45309"/>
+<text x="651.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">92</text>
+<rect x="702.5" y="104" width="107.5" height="36" fill="#6D28D9"/>
+<text x="756.2" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">96</text>
+<text x="236" y="178" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0F172A">Hybrid: core + local Qwen3-VL 4B</text>
+<text x="236" y="195" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">72.6% complete</text>
+<rect x="250.0" y="160" width="406.6" height="36" fill="#0F766E"/>
+<text x="453.3" y="183" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">363</text>
+<rect x="656.6" y="160" width="128.8" height="36" fill="#B45309"/>
+<text x="721.0" y="183" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">115</text>
+<rect x="785.4" y="160" width="24.6" height="36" fill="#6D28D9"/>
+<text x="797.7" y="183" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">22</text>
+<rect x="250" y="272" width="12" height="12" rx="2" fill="#0F766E"/>
+<text x="268" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Complete</text>
+<rect x="400" y="272" width="12" height="12" rx="2" fill="#B45309"/>
+<text x="418" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Open: allocation</text>
+<rect x="550" y="272" width="12" height="12" rx="2" fill="#6D28D9"/>
+<text x="568" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Open: explanation</text>
+<text x="28" y="318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0F172A"><tspan font-weight="600">+51 complete cases</tspan> (62.4% to 72.6%, +10.2 points, 16.3% relative). Open explanations 96 to 22.</text>
+<text x="28" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#0F172A">Money changed in <tspan font-weight="600">3 of 500 cases</tspan>: +$150 and +$130 released by vision checks, -$116 withdrawn by a probable model over-exclusion.</text>
+</svg>

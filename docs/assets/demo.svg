@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="494" viewBox="0 0 980 494" role="img" aria-labelledby="t"><title id="t">Output of examples/illustrative_allocation.py (excerpt)</title>
+<rect x="0" y="0" width="980" height="494" rx="12" fill="#0F172A"/>
+<rect x="0" y="0" width="980" height="34" rx="12" fill="#1E293B"/><rect x="0" y="22" width="980" height="12" fill="#1E293B"/>
+<circle cx="22" cy="17" r="6" fill="#F87171"/><circle cx="42" cy="17" r="6" fill="#FBBF24"/><circle cx="62" cy="17" r="6" fill="#34D399"/>
+<text x="490.0" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94A3B8">synthetic example, unchanged allocator (excerpt of real output)</text>
+<text x="22" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7DD3FC" xml:space="preserve">$ python3 examples/illustrative_allocation.py</text>
+<text x="22" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#C4B5FD" xml:space="preserve">## 1. Cheaper ad breaks the 8% return limit</text>
+<text x="22" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E2E8F0" xml:space="preserve">  ad_A: $20.0/order, return rate 11.0% (confirmed), meets_limit=False</text>
+<text x="22" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E2E8F0" xml:space="preserve">  ad_B: $28.0/order, return rate 6.0% (confirmed), meets_limit=True</text>
+<text x="22" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#FCA5A5" xml:space="preserve">  candidate ad_A: fundable=False reasons=[&#x27;secondary metric misses the limit&#x27;]</text>
+<text x="22" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#86EFAC" xml:space="preserve">  candidate ad_B: fundable=True reasons=[]</text>
+<text x="22" y="189" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#5EEAD4" xml:space="preserve">  allocations_json = [{&quot;ad_variant_id&quot;: &quot;ad_B&quot;, &quot;scope&quot;: {&quot;scope_id&quot;: &quot;scope_example&quot;}, &quot;allocation_usd&quot;: 1000}]</text>
+<text x="22" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#FCD34D" xml:space="preserve">  unallocated_budget_usd = 0</text>
+<text x="22" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#C4B5FD" xml:space="preserve">## 2. Scope cap of $600 leaves the rest unallocated</text>
+<text x="22" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#FCA5A5" xml:space="preserve">  candidate ad_A: fundable=False reasons=[&#x27;secondary metric misses the limit&#x27;]</text>
+<text x="22" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#86EFAC" xml:space="preserve">  candidate ad_B: fundable=True reasons=[]</text>
+<text x="22" y="303" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#5EEAD4" xml:space="preserve">  allocations_json = [{&quot;ad_variant_id&quot;: &quot;ad_B&quot;, &quot;scope&quot;: {&quot;scope_id&quot;: &quot;scope_example&quot;}, &quot;allocation_usd&quot;: 600}]</text>
+<text x="22" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#FCD34D" xml:space="preserve">  unallocated_budget_usd = 400</text>
+<text x="22" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#C4B5FD" xml:space="preserve">## 3. Compliant ad&#x27;s return rate is still pending</text>
+<text x="22" y="379" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E2E8F0" xml:space="preserve">  ad_B: $28.0/order, return rate None% (pending), meets_limit=None</text>
+<text x="22" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#FCA5A5" xml:space="preserve">  candidate ad_A: fundable=False reasons=[&#x27;secondary metric misses the limit&#x27;]</text>
+<text x="22" y="417" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#FCA5A5" xml:space="preserve">  candidate ad_B: fundable=False reasons=[&#x27;secondary metric pending&#x27;]</text>
+<text x="22" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#5EEAD4" xml:space="preserve">  allocations_json = []</text>
+<text x="22" y="455" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#FCD34D" xml:space="preserve">  unallocated_budget_usd = 1000</text>
+</svg>

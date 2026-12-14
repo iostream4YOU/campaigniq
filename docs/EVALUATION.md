@@ -83,13 +83,15 @@ The submitted code was run with no inference configuration (deterministic core o
 | | No model | Local model (submitted) | Change |
 |---|---|---|---|
 | Numerical PASS | 500 | 500 | – |
-| COMPLETE | 312 | 363 | **+51** |
+| COMPLETE | 312 (62.4%) | 363 (72.6%) | **+51** (+10.2 points, 16.3% relative) |
 | OPEN_ALLOCATION | 92 | 115 | +23 |
 | OPEN_EXPLANATION | 96 | 22 | **−74** |
 | Total allocated (budget $70,136) | $57,404 | $57,568 | +$164 |
 | Unallocated | $12,732 | $12,568 | −$164 |
 | Held for unverified creative restrictions | $5,979 | $5,569 | −$410 |
 | Cases with any unallocated budget | 185 | 183 | −2 |
+
+<img src="assets/ablation.svg" alt="Stacked bars of semantic verdicts with and without the local model" width="100%"/>
 
 Case transitions (no model → model):
 
