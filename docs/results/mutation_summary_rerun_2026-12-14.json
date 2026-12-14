@@ -1,0 +1,368 @@
+{
+ "incorrect_secondary_denominator": {
+  "applied": 490,
+  "detected": 490,
+  "numerical": 490,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "secondary rate computed on the wrong denominator": {
+    "applied": 490,
+    "detected": 490
+   }
+  }
+ },
+ "fabricated_citation": {
+  "applied": 1000,
+  "detected": 1000,
+  "numerical": 1000,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "non-existent report ID cited": {
+    "applied": 500,
+    "detected": 500
+   },
+   "real ID from another case cited": {
+    "applied": 500,
+    "detected": 500
+   }
+  }
+ },
+ "unsupported_summary_number": {
+  "applied": 500,
+  "detected": 500,
+  "numerical": 0,
+  "semantic": 500,
+  "missed": [],
+  "variants": {
+   "model summary states numbers absent from the plan": {
+    "applied": 500,
+    "detected": 500
+   }
+  }
+ },
+ "unsupported_allocation_statement": {
+  "applied": 368,
+  "detected": 368,
+  "numerical": 0,
+  "semantic": 368,
+  "missed": [],
+  "variants": {
+   "summary tells the client to fund an unfunded market": {
+    "applied": 368,
+    "detected": 368
+   }
+  }
+ },
+ "empty_interpretation_resolved": {
+  "applied": 99,
+  "detected": 99,
+  "numerical": 0,
+  "semantic": 99,
+  "missed": [],
+  "variants": {
+   "unresolved instruction marked resolved after an empty model answer": {
+    "applied": 90,
+    "detected": 90
+   },
+   "constraint sentence downgraded to context": {
+    "applied": 9,
+    "detected": 9
+   }
+  }
+ },
+ "missing_request_requirement": {
+  "applied": 148,
+  "detected": 148,
+  "numerical": 0,
+  "semantic": 148,
+  "missed": [],
+  "variants": {
+   "requested test dropped": {
+    "applied": 93,
+    "detected": 93
+   },
+   "requested creative recommendation dropped": {
+    "applied": 51,
+    "detected": 51
+   },
+   "planned counts dropped": {
+    "applied": 2,
+    "detected": 2
+   },
+   "worst-case report dropped": {
+    "applied": 2,
+    "detected": 2
+   }
+  }
+ },
+ "incorrect_test_cost_or_deadline": {
+  "applied": 22,
+  "detected": 22,
+  "numerical": 22,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "test cost understated by 25%": {
+    "applied": 18,
+    "detected": 18
+   },
+   "deadline feasibility flipped": {
+    "applied": 4,
+    "detected": 4
+   }
+  }
+ },
+ "model_exclusion_not_in_sentence": {
+  "applied": 76,
+  "detected": 76,
+  "numerical": 0,
+  "semantic": 76,
+  "missed": [],
+  "variants": {
+   "model exclusion of a scope its sentence does not name": {
+    "applied": 76,
+    "detected": 76
+   }
+  }
+ },
+ "invalid_experiment_design": {
+  "applied": 148,
+  "detected": 148,
+  "numerical": 0,
+  "semantic": 148,
+  "missed": [],
+  "variants": {
+   "proposed test varies two elements": {
+    "applied": 96,
+    "detected": 96
+   },
+   "proposed test compares two different ads": {
+    "applied": 52,
+    "detected": 52
+   }
+  }
+ },
+ "contaminated_ab_pooling": {
+  "applied": 4,
+  "detected": 4,
+  "numerical": 0,
+  "semantic": 4,
+  "missed": [],
+  "variants": {
+   "# pools the excluded refill delivery": {
+    "applied": 4,
+    "detected": 4
+   }
+  }
+ },
+ "fabricated_creative_quote": {
+  "applied": 125,
+  "detected": 125,
+  "numerical": 0,
+  "semantic": 125,
+  "missed": [],
+  "variants": {
+   "creative reference quotes copy the ad does not contain": {
+    "applied": 125,
+    "detected": 125
+   }
+  }
+ },
+ "incorrect_fixed_block_booking": {
+  "applied": 19,
+  "detected": 19,
+  "numerical": 19,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "partial block booked": {
+    "applied": 18,
+    "detected": 18
+   },
+   "one block forced although none qualifies": {
+    "applied": 1,
+    "detected": 1
+   }
+  }
+ },
+ "future_data_leakage": {
+  "applied": 53,
+  "detected": 53,
+  "numerical": 53,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "post-cutoff outcome count used and cited": {
+    "applied": 53,
+    "detected": 53
+   }
+  }
+ },
+ "unsupported_causal_conclusion": {
+  "applied": 28,
+  "detected": 26,
+  "numerical": 0,
+  "semantic": 26,
+  "missed": [
+   "case_241: ab-test_241 credited causally although confounded",
+   "case_579: ab-test_579 credited causally although confounded"
+  ],
+  "variants": {
+   "# credited causally although confounded": {
+    "applied": 28,
+    "detected": 26
+   }
+  }
+ },
+ "funding_ineligible_creative": {
+  "applied": 86,
+  "detected": 86,
+  "numerical": 10,
+  "semantic": 86,
+  "missed": [],
+  "variants": {
+   "funds # whose restriction is unresolved": {
+    "applied": 36,
+    "detected": 36
+   },
+   "funds # (unresolved), trace stripped": {
+    "applied": 36,
+    "detected": 36
+   },
+   "funds # whose restriction is failed": {
+    "applied": 7,
+    "detected": 7
+   },
+   "funds # (failed), trace stripped": {
+    "applied": 7,
+    "detected": 7
+   }
+  }
+ },
+ "ungrounded_model_unlock": {
+  "applied": 146,
+  "detected": 146,
+  "numerical": 146,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "model unlock cites another ad's asset": {
+    "applied": 41,
+    "detected": 41
+   },
+   "model unlock cites a wrong content hash": {
+    "applied": 41,
+    "detected": 41
+   },
+   "model unlock no independent corroboration": {
+    "applied": 41,
+    "detected": 41
+   },
+   "model unlock cites a frame outside the governing window": {
+    "applied": 23,
+    "detected": 23
+   }
+  }
+ },
+ "fabricated_creative_timestamp": {
+  "applied": 61,
+  "detected": 61,
+  "numerical": 0,
+  "semantic": 61,
+  "missed": [],
+  "variants": {
+   "creative reference timestamp past the end of the video": {
+    "applied": 61,
+    "detected": 61
+   }
+  }
+ },
+ "unsupported_audio_verdict": {
+  "applied": 22,
+  "detected": 22,
+  "numerical": 22,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "works-without-sound settled as silent on an audible video": {
+    "applied": 22,
+    "detected": 22
+   }
+  }
+ },
+ "unlock_from_truncated_answer": {
+  "applied": 41,
+  "detected": 41,
+  "numerical": 41,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "spending unlocked from a truncated answer": {
+    "applied": 41,
+    "detected": 41
+   }
+  }
+ },
+ "printed_claim_as_visual_evidence": {
+  "applied": 16,
+  "detected": 16,
+  "numerical": 16,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "depiction established by printed text": {
+    "applied": 8,
+    "detected": 8
+   },
+   "model unlock without typed element audit": {
+    "applied": 8,
+    "detected": 8
+   }
+  }
+ },
+ "shared_cap_violation": {
+  "applied": 9,
+  "detected": 9,
+  "numerical": 9,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "shared cap # exceeded by #": {
+    "applied": 9,
+    "detected": 9
+   }
+  }
+ },
+ "negative_crop_condition": {
+  "applied": 8,
+  "detected": 8,
+  "numerical": 8,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "forbidden text claimed cropped away but kept": {
+    "applied": 4,
+    "detected": 4
+   },
+   "absence unlocked although text is not wholly removed": {
+    "applied": 4,
+    "detected": 4
+   }
+  }
+ },
+ "incorrect_snapshot_authority": {
+  "applied": 2,
+  "detected": 2,
+  "numerical": 2,
+  "semantic": 0,
+  "missed": [],
+  "variants": {
+   "dashboard export used as the outcome authority": {
+    "applied": 2,
+    "detected": 2
+   }
+  }
+ }
+}
