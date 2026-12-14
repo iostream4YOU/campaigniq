@@ -1,0 +1,30 @@
+name: tests
+
+# Runs only what works without the challenge dataset, media, model weights or credentials.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dataset-free:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: pip install -r code/requirements.txt
+      - name: Unit tests (49 of 51; EvidenceImages needs the challenge media)
+        working-directory: code
+        run: |
+          python -m unittest -v \
+            tests.test_grounding \
+            tests.test_quality_phase \
+            tests.test_inference_layer.LocalOnly \
+            tests.test_inference_layer.CacheScope
+      - name: Synthetic allocation example
+        run: python examples/illustrative_allocation.py

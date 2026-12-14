@@ -1,0 +1,31 @@
+# Challenge inputs and generated results: obtained or produced locally, never committed
+dataset/
+output.csv
+code/traces/
+code/runs/
+code/.cache/
+code/evaluation/evaluation.md
+code/evaluation/benchmark_summary.json
+code/evaluation/mutation_summary.json
+code/evaluation/inference_manifest.json
+code/evaluation/inference_workload.md
+code/evaluation/hard_cases.json
+code/evaluation/model_selection.md
+code/evaluation/local_benchmark*.md
+
+# Submission archives, transcripts and logs
+*.zip
+log.txt
+agent-trace/
+
+# Local configuration and secrets
+.env
+.env.*
+code/config/inference.json
+
+# Python and OS clutter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
