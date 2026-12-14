@@ -1,0 +1,20 @@
+{
+  "_comment": "Local, credential-free, zero-cost inference: Ollama on 127.0.0.1 with an open-weight Qwen3-VL model. The provider refuses non-loopback endpoints, cloud-routed tags and api_key_env. Prices are 0 because no API is billed; hardware and electricity are disclosed separately in usage_report.md.",
+  "cache": true,
+  "text": {
+    "provider": "agent.inference.ollama:OllamaProvider",
+    "model": "qwen3-vl:4b-instruct",
+    "base_url": "http://127.0.0.1:11434",
+    "params": {"num_ctx": 4096, "temperature": 0, "seed": 7, "top_k": 1, "timeout_s": 240, "max_retries": 1, "keep_alive": "10m", "image_max_edge": 768},
+    "input_usd_per_mtok": 0,
+    "output_usd_per_mtok": 0
+  },
+  "vision": {
+    "provider": "agent.inference.ollama:OllamaProvider",
+    "model": "qwen3-vl:4b-instruct",
+    "base_url": "http://127.0.0.1:11434",
+    "params": {"num_ctx": 4096, "temperature": 0, "seed": 7, "top_k": 1, "timeout_s": 300, "max_retries": 1, "keep_alive": "10m", "image_max_edge": 768},
+    "input_usd_per_mtok": 0,
+    "output_usd_per_mtok": 0
+  }
+}

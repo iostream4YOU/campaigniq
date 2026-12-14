@@ -1,0 +1,11 @@
+# Python 3.12. Versions are the ones the submitted run used.
+# The deterministic core needs only the standard library. These packages serve the asset cache
+# (frames, OCR, contact sheets), schema validation of model output, and memory sampling.
+jsonschema==4.23.0
+psutil==6.1.0
+pytesseract==0.3.10
+Pillow==10.4.0
+numpy==1.26.4
+opencv-python-headless==4.8.1.78
+# System tools (not pip): tesseract 5.x, ffmpeg/ffprobe 7.x, and Ollama 0.40.x serving
+# qwen3-vl:4b-instruct (Q4_K_M) on 127.0.0.1. See README "Local model".

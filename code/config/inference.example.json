@@ -1,0 +1,24 @@
+{
+  "_comment": "Copy to inference.json and pass with --inference-config (or ORCHESTRATE_INFERENCE_CONFIG). provider is 'none' or 'package.module:ClassName'. api_key_env names an environment variable; never put a key in this file. Prices are USD per million tokens and feed usage_report.md.",
+  "cache": true,
+  "text": {
+    "provider": "none",
+    "model": null,
+    "api_key_env": null,
+    "base_url": null,
+    "params": {},
+    "input_usd_per_mtok": null,
+    "output_usd_per_mtok": null,
+    "cached_input_usd_per_mtok": null
+  },
+  "vision": {
+    "provider": "none",
+    "model": null,
+    "api_key_env": null,
+    "base_url": null,
+    "params": {},
+    "input_usd_per_mtok": null,
+    "output_usd_per_mtok": null,
+    "cached_input_usd_per_mtok": null
+  }
+}
